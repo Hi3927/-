@@ -1,0 +1,186 @@
+/* ===== 全体 ===== */
+body {
+  font-family: "Helvetica Neue", sans-serif;
+  margin:0;
+  padding:0;
+  background:#f7f7f7;
+  color:#222;
+}
+
+body.dark {
+  background:#121212;
+  color:#f0f0f0;
+}
+
+/* ===== top bar ===== */
+.topBar {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:10px 15px;
+  background:#4D96FF;
+  color:white;
+}
+
+.topButtons button {
+  margin-left:5px;
+  font-size:16px;
+}
+
+/* ===== notices ===== */
+.notice {
+  background:#FF6B6B;
+  color:white;
+  padding:5px 10px;
+  margin:5px;
+  border-radius:8px;
+}
+
+/* ===== 検索バー ===== */
+.searchBar {
+  padding: 10px;
+}
+
+.searchBar input {
+  width: 100%;
+  padding: 8px;
+  font-size: 16px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+/* ===== リスナーリスト ===== */
+#listenerList {
+  display:flex;
+  flex-direction:column;
+  padding:10px;
+}
+
+.listenerBtn {
+  display:flex;
+  align-items:center;
+  padding:10px;
+  margin-bottom:8px;
+  border-radius:10px;
+  background:white;
+  border:none;
+  box-shadow:0 2px 4px rgba(0,0,0,0.1);
+  font-size:16px;
+}
+
+body.dark .listenerBtn {
+  background:#1e1e1e;
+  color:#f0f0f0;
+  box-shadow:0 2px 4px rgba(0,0,0,0.5);
+}
+
+.listenerBtn.selected {
+  border:2px solid red;
+}
+
+.listenerBtn img {
+  margin-right:10px;
+}
+
+/* ===== 詳細画面 ===== */
+#detailScreen {
+  padding:10px;
+}
+
+#profileArea {
+  display:flex;
+  align-items:center;
+  margin-bottom:10px;
+}
+
+#profileArea img {
+  width:80px;
+  height:80px;
+  border-radius:50%;
+  margin-right:10px;
+}
+
+.sectionButtons button {
+  margin-right:5px;
+  margin-bottom:5px;
+}
+
+/* ===== セクションカード ===== */
+.section {
+  background:white;
+  border-radius:10px;
+  padding:10px;
+  margin-bottom:10px;
+  box-shadow:0 2px 4px rgba(0,0,0,0.1);
+}
+
+body.dark .section {
+  background:#1e1e1e;
+  color:#f0f0f0;
+  box-shadow:0 2px 4px rgba(0,0,0,0.5);
+}
+
+.section textarea {
+  width:100%;
+  margin-top:5px;
+  border-radius:6px;
+  border:1px solid #ccc;
+  padding:5px;
+  font-size:14px;
+  resize:vertical;
+}
+
+.colorGrid {
+  display:flex;
+  margin-top:5px;
+}
+
+.colorTile {
+  width:24px;
+  height:24px;
+  margin-right:5px;
+  border-radius:4px;
+  border:1px solid #ccc;
+  cursor:pointer;
+}
+
+body.dark .colorTile {
+  border:1px solid #444;
+}
+
+/* ===== モーダル ===== */
+.modal {
+  position:fixed;
+  top:0;left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.5);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.modalContent {
+  background:white;
+  padding:15px;
+  border-radius:10px;
+  width:90%;
+  max-width:400px;
+}
+
+body.dark .modalContent {
+  background:#222;
+  color:#f0f0f0;
+}
+
+.hidden { display:none; }
+
+/* ダークモードでもタイトルを黒に固定 */
+body.dark .section strong {
+  color: #000;
+}
+
+.section.selected {
+  border: 2px solid red;   /* 強調の枠線 */
+  box-shadow: 0 0 10px rgba(255,0,0,0.5);  /* ちょっと目立たせる */
+}

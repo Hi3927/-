@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>リスナー管理アプリ</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- リスナー選択画面 -->
+<div id="selectionScreen">
+  <div class="topBar">
+    <h1>リスナー選択</h1>
+    <div class="topButtons">
+      <button onclick="addListener()">➕ 追加</button>
+      <button onclick="startListenerDeleteMode()">🗑️ 削除</button>
+      <button onclick="toggleDarkMode()">🌙 ダークモード切替</button>
+      <button onclick="openFilterModal()">タグ</button> <!-- フィルタ表示ボタン -->
+      <button onclick="exportData()">💾 バックアップ</button>
+      <button onclick="importData()">📂 復元</button>
+    </div>
+    <!-- 隠しファイル入力（復元用） -->
+    <input type="file" id="fileInput" style="display:none" />
+  </div>
+
+  <!-- タグフィルタモーダル -->
+  <div id="filterModal" class="modal hidden">
+    <div class="modalContent">
+      <h3>タグで絞り込む</h3>
+      <div id="filterTagList"></div> <!-- ここに既存タグのボタンが並ぶ -->
+      <div style="margin-top:10px;">
+        <button onclick="applyTagFilter()">タグで絞り込む</button>
+        <button onclick="closeFilterModal()">閉じる</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 検索バー -->
+  <div class="searchBar">
+    <input type="text" id="listenerSearch" placeholder="名前で検索" oninput="filterListeners()">
+  </div>
+  <div id="listenerDeleteNotice" class="notice hidden">
+    消す項目を選択してください
+    <button onclick="confirmListenerDelete()">削除</button>
+    <button onclick="cancelListenerDelete()">キャンセル</button>
+  </div>
+  <div id="listenerList"></div>
+</div>
+
+<!-- リスナー詳細画面 -->
+<div id="detailScreen" class="hidden">
+  <div class="topBar">
+    <h1>詳細画面</h1>
+    <div class="topButtons">
+      <button onclick="goBack()">◀ 戻る</button>
+    </div>
+  </div>
+
+  <div id="profileArea"></div>
+
+  <div id="tagArea" style="margin-top:10px;">
+    <h3>タグ</h3>
+    <div id="tagList" style="display:flex; flex-wrap:wrap; gap:5px;"></div>
+    <button onclick="addTag()">＋タグ追加</button>
+  </div>
+
+  <div class="sectionButtons">
+    <button onclick="addSection()">➕ 項目追加</button>
+    <button onclick="startSectionDeleteMode()">🗑️ 項目削除</button>
+    <button onclick="saveTemplate()">💾 テンプレ保存</button>
+    <button onclick="openTemplateModal()">📂 テンプレ使用</button>
+  </div>
+
+  <div id="sectionDeleteNotice" class="notice hidden">
+    消す項目を選択してください
+    <button onclick="confirmSectionDelete()">削除</button>
+    <button onclick="cancelSectionDelete()">キャンセル</button>
+  </div>
+
+  <div id="sections"></div>
+</div>
+
+<!-- テンプレートモーダル -->
+<div id="templateModal" class="modal hidden">
+  <div class="modalContent">
+    <h2>テンプレート一覧</h2>
+    <div id="templateList"></div>
+    <button onclick="closeTemplateModal()">閉じる</button>
+  </div>
+</div>
+
+<input type="file" id="iconInput" accept="image/*" style="display:none;">
+<input type="file" id="fileInput" style="display:none;">
+
+<script src="script.js"></script>
+</body>
+</html>
